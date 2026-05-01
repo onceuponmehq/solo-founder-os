@@ -2,21 +2,13 @@
 date: 2026-05-01
 category: template
 status: locked
-revises: 2026-05-01-work-doc-template-shape.md
 ---
 
 # Decision: Function/workflow split: three-tier work taxonomy
 
 ## Context
 
-Earlier the same evening, a prior decision locked a single-file-per-function shape (12 H2 sections, one big md per work category). When pressure-tested against real functions, the shape didn't hold:
-
-- A simple paid-acquisition function has ~5 workflows. Fits in one file at ~250 lines. Borderline OK.
-- An accounting function has ~10 workflows (daily reconciliation, vendor bill ingestion, customer invoice issue, bank statement import, monthly recon, year-end audit, vendor payment runs, refund processing, tax input claim, TDS deduction). One file would be 800+ lines and unscannable.
-- A tech-platform function has ~10 workflows (bug triage, deploy, MCP build, dependency upgrade, infra incident, perf regression, security audit, feature build, internal tooling, observability). Same problem.
-- A tax-compliance function breaks into 15+ workflows (per-return shapes, recon, amendments, year-end, regulatory calendars). Impossible as one file.
-
-The scaling concern surfaced within an hour of the prior lock. The migration cost while only one function was written was low; deferring would mean rewriting 25 functions later.
+A prior single-file-per-function shape (one md per work category, ~12 sections) was locked earlier the same day and superseded within hours. It failed when pressure-tested against functions with many workflows: accounting (~10), tech-platform (~10), tax-compliance (15+). One file per function would have run 800+ lines and stopped being scannable. Migration cost was low while only one function existed; deferring meant rewriting later.
 
 ## Decision
 
@@ -87,13 +79,6 @@ These let executor-router, briefer, and cofounder mechanically locate the releva
 
 ## Implications
 
-- The prior decision (single-file shape) is superseded by this one. The intent of that decision (lock the shape before content) still holds.
-- Adopters use `_template-function.md` + per-workflow `_template-workflow.md`. The single-file template is removed.
-- Cofounder agent already reads tasks and workflow files; no agent definition change needed (task md frontmatter changes are additive).
-- Future agents (briefer, team-lead, executor-router) read both function README and workflow file at task dispatch time. The lookup is mechanical from the task's `function:` + `workflow:` frontmatter.
-- Any future change to this shape requires: explicit OS-architect proposal, founder approval, migration of all existing functions (cost grows with N functions).
-
-## Follow-ups
-
-- The 24 remaining functions can be drafted in parallel by domain teammates. Each teammate copies the two templates and fills in their function + workflows.
-- For high-volume workflows (e.g., daily reviews), per-workflow decision-log subpaths are introduced once a workflow exceeds ~20 entries.
+- Adopters use `_template-function.md` + per-workflow `_template-workflow.md`.
+- Future agents (briefer, team-lead, executor-router) read both function README and workflow file at dispatch time, mechanically from the task's `function:` + `workflow:` frontmatter.
+- Future changes to this shape require migration of all existing functions; cost grows with N.

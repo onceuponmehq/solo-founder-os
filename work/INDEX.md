@@ -1,11 +1,11 @@
 # Work Catalog
 
-Master list of every function (category of recurring work) at a small consumer-facing company. This is the catalog used by the reference implementation. Real adopters fork it and rename, add, drop, merge to fit their domain.
+Master list of every function (category of recurring work) at a small consumer-facing company. Used by the reference implementation. Real adopters fork it and rename, add, drop, merge to fit their domain.
 
 Each function gets its own folder at `work/<function>/` with:
 
-- `README.md`: function-level. OS bindings, workflows index, cross-category seams, function-wide preauths, function-wide escalation, cross-workflow edge cases, decision-log path. Uses `_template-function.md`.
-- `workflows/<workflow>.md`: one file per workflow within the function. Each: triggers, inputs, steps, typical verdict, council requirements, workflow-specific preauths and escalation, edge cases, closure. Uses `_template-workflow.md`.
+- `README.md` (uses `_template-function.md`): OS bindings, workflows index, cross-category seams, function-wide preauths, function-wide escalation, cross-workflow edge cases, decision-log path.
+- `workflows/<workflow>.md` (uses `_template-workflow.md`), one per workflow.
 
 The three-tier model is `function → workflow → task`. Tasks live under `tasks/` and reference both `function:` and `workflow:` in frontmatter.
 
@@ -43,26 +43,4 @@ Status legend: `[ ]` not yet documented · `[~]` in progress · `[x]` function +
 | 24  | `content-production`     | [ ]     | Brief → image / video / voice / copy / illustration → QA → archive. Shared pipeline.                     |
 | 25  | `knowledge-os-hygiene`   | [ ]     | Wiki, memory, decision log, agent definitions, skills: audits, pruning, drift detection, OS evolution    |
 
----
-
-## How to use this catalog
-
-1. Pick one item.
-2. Create folder: `mkdir -p work/<function>/workflows`.
-3. Copy `_template-function.md` → `work/<function>/README.md`. Update frontmatter (`function`, `title`, `catalog_index`, `last_reviewed`, `workflows[]`).
-4. Fill the 8 README sections in order (OS bindings → Workflows index → Cross-category seams → Function-wide preauths → Function-wide escalation → Cross-workflow edge cases → Closure path).
-5. For each workflow listed in the README, copy `_template-workflow.md` → `work/<function>/workflows/<workflow>.md`. Fill the 9 workflow sections (Triggers → Inputs → Steps → Typical verdict → Council requirements → Preauths → Escalation → Edge cases → Closure).
-6. Open questions never inline, always convert to tasks under `tasks/inbox/` or `tasks/review/`.
-7. Briefs and durable artifacts live under `wiki/<company>/...`, not under `work/...`.
-8. Mark `[x]` here only when README + all workflows are complete.
-9. Move to the next.
-
-After all 25 are done, revisit the category list in your implementation and lock based on how the work actually clusters. Numbers that look right on paper before doing the work often look wrong after.
-
----
-
-## Adapting for your domain
-
-This catalog reflects a consumer e-commerce small team. If you're a B2B SaaS, drop `shipping-fulfillment` and add `customer-onboarding`. If you're an agency, drop `order-processing` and add `client-engagement`. The framework is invariant; the catalog is yours.
-
-Don't be precious about the count. Twenty-five is a number that fit one company's needs at one point in time. Yours will be different.
+The count and shape are illustrative. A B2B SaaS drops `shipping-fulfillment` and adds `customer-onboarding`. An agency drops `order-processing` and adds `client-engagement`. The framework is invariant; the catalog is yours.

@@ -1,10 +1,10 @@
-# OS
+# solo-founder-os
 
-A per-task council operating system for running a small company on AI agents.
+An operating system for running a one-person company on AI agents.
 
-Built and used at [OnceUponMe](https://github.com/onceuponmehq) to run real operations: paid acquisition, customer conversations, fulfillment, accounting, and the rest of what a sub-five-person company does in a day. The human reviews and approves; agents execute.
+Built and used at [OnceUponMe](https://github.com/onceuponmehq) to run real operations: paid acquisition, customer conversations, fulfillment, accounting, and the rest of what a one-person consumer company does in a day. The human reviews and approves; agents execute.
 
-This repo is the framework, a reference implementation (paid acquisition), and the decision log explaining how the shape evolved. It is intended for adoption by other small teams building agent-run operations.
+This repo is the framework, a reference implementation (paid acquisition), and the decision log explaining how the shape evolved. It is intended for adoption by other solo operators building agent-run companies.
 
 ---
 
@@ -33,64 +33,34 @@ Everything else is implementation choice.
 
 ## What's here
 
-```
-.
-├── FRAMEWORK.md              The generic OS spec. The contract.
-├── IMPLEMENTATION-REFERENCE.md  How a small company binds the framework. Worked example.
-├── docs/
-│   ├── architecture.md       Diagrams, mental model, component map.
-│   ├── why.md                Reasoning behind the load-bearing decisions.
-│   └── glossary.md           Function, workflow, task, council, verdict, briefing.
-├── work/
-│   ├── INDEX.md              Catalog of work functions for a typical small company.
-│   ├── _template-function.md Function README template (8 sections).
-│   ├── _template-workflow.md Workflow file template (9 sections).
-│   └── acquisition-paid/     Reference implementation: paid customer acquisition.
-│       ├── README.md
-│       └── workflows/        5 workflows: daily review, creative refresh, experiment, budget pacing, disapproval.
-├── tasks/
-│   └── _template.md          Task md schema with frontmatter and 5 sections.
-├── data/
-│   ├── daily/README.md       Daily data layout convention.
-│   └── cycle/README.md       Cycle data layout convention.
-├── council/
-│   ├── orchestrator.md       Generic spec for the council orchestrator.
-│   └── personas/             Five fixed-core persona prompts.
-├── agents/
-│   └── cofounder.md          The cofounder agent: contract-bound question-answerer.
-├── decisions/                Decisions about the OS itself. How the shape evolved.
-└── examples/
-    └── adoption-guide.md     How to fork this for your own company.
-```
+- `FRAMEWORK.md` — the contract.
+- `implementation-oum.md` — OnceUponMe's worked binding of the framework. One example.
+- `docs/architecture.md` — the loop diagram and component map.
+- `docs/why.md` — the reasoning behind the load-bearing decisions.
+- `council/orchestrator.md` + `council/personas/*.md` — the council spec and five fixed-core personas.
+- `agents/cofounder.md` — the cofounder agent contract.
+- `work/INDEX.md` + `work/_template-*.md` — the function catalog and templates.
+- `work/acquisition-paid/` — reference workflow set, fully worked.
+- `tasks/_template.md`, `data/daily/`, `data/cycle/` — task schema and data layout conventions.
+- `decisions/` — decisions about the OS itself, with reasoning.
 
 ## Quickstart
 
-If you're skimming:
-- Read [FRAMEWORK.md](FRAMEWORK.md). It's the contract.
-- Read [work/acquisition-paid/README.md](work/acquisition-paid/README.md). It's the most worked-out example.
-- Read [agents/cofounder.md](agents/cofounder.md). It's the most opinionated agent.
+If you're skimming, read in this order:
+1. [FRAMEWORK.md](FRAMEWORK.md) — the contract.
+2. [docs/why.md](docs/why.md) — why the shape is what it is.
+3. [work/acquisition-paid/README.md](work/acquisition-paid/README.md) — the worked example.
+4. [agents/cofounder.md](agents/cofounder.md) — the most opinionated agent.
 
-If you're considering adopting this for your own company:
-- Read [examples/adoption-guide.md](examples/adoption-guide.md).
-- Fork the repo. Strip the reference implementation. Bind the framework to your team and tooling.
+To adopt: don't fork-clone. Read this repo, then start your own private repo and copy in the templates, the framework, the cofounder contract, and the personas. Write your own implementation file (use [implementation-oum.md](implementation-oum.md) as a reference shape). Your repo will diverge fast; merging upstream will be painful.
 
 ## Status
 
-Experimental. Used in production at OnceUponMe. Breaking changes are likely until the OS has run for the first month without surprises. The decisions/ folder records every shape change with reasoning, so a fork done today can replay history later.
+Experimental. Running at OnceUponMe. Breaking changes likely until the OS has run a clean month. The `decisions/` folder records every shape change with reasoning, so a fork done today can replay history later.
 
 ## Open-source posture
 
-The framework, templates, generic personas, the cofounder agent prompt, and this reference implementation are MIT-licensed.
-
-The private layer, live tasks, real numbers, customer data, vendor specifics, agent personalities, MCP tokens, stays in private repos. This is the published shape, not the live runtime.
-
-## Why we publish this
-
-Two reasons.
-
-First, OnceUponMe runs almost entirely on AI agents. The OS is the artifact behind that. Publishing it is honest about how the company works.
-
-Second, small teams building agent-run operations face the same shape of problem regardless of domain. Locking the load-bearing primitives once and sharing them is cheaper than every team rediscovering them.
+Framework, templates, generic personas, the cofounder contract, and the reference implementation are MIT-licensed. Live tasks, real numbers, customer data, vendor specifics, agent personalities, and credentials stay private. This is the published shape, not the live runtime.
 
 ## License
 

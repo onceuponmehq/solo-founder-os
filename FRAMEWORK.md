@@ -1,6 +1,6 @@
 # Per-Task Council Operating System: Framework
 
-A framework for running a company on AI agents. Every task spawns a per-task debate, a human reviews and approves, executors push approved work live. Optimized for tiny teams with a heavy agent layer.
+A framework for running a company on AI agents. Every task spawns a per-task debate, a human reviews and approves, executors push approved work live. Optimized for a single human operator with a heavy agent layer.
 
 This file is generic and reusable. For a concrete configuration, see the matching `IMPLEMENTATION.md`.
 
@@ -225,6 +225,5 @@ The framework specifies *that* these components exist and *how they interact*. A
 - Executor agents.
 - Knowledge-base location.
 - Voice or style rules.
-- Off-loop humans (e.g., subject-matter reviewers in their own loops).
 
 All of these are implementation choices. See `IMPLEMENTATION.md`.

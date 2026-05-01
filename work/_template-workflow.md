@@ -9,13 +9,11 @@ last_reviewed: YYYY-MM-DD
 
 # <Function title>: <Workflow title>
 
-<One paragraph: when this workflow fires, what success looks like, why it exists.>
+<One paragraph: when this workflow fires, what success looks like.>
 
 ---
 
 ## Triggers
-
-What kicks tasks into this workflow.
 
 | Trigger | Cadence | Notes |
 |---|---|---|
@@ -25,24 +23,20 @@ What kicks tasks into this workflow.
 
 ## Inputs
 
-What this workflow needs to do its job.
-
-- **Daily data:** `<path>` (or "n/a")
-- **Cycle data:** `<path>` (or "n/a")
+- **Daily data:** `<path>` (or n/a)
+- **Cycle data:** `<path>` (or n/a)
 - **MCPs:** `<list>`
 - **Wiki:** `<paths>`
-- **Prior tasks:** `<filter>` (e.g., "last 30 days, same workflow")
+- **Prior tasks:** `<filter>`
 
 ---
 
 ## Steps
 
-The runbook for the executor. Numbered, concrete, idempotent where possible.
+The runbook for the executor. Concrete, idempotent where possible.
 
 1. <step>
-2. <step>
-3. <step>
-4. Log every action to the task md `## Execution log` with timestamp.
+2. Log every action to the task md `## Execution log` with timestamp.
 
 ---
 
@@ -50,13 +44,11 @@ The runbook for the executor. Numbered, concrete, idempotent where possible.
 
 `<verdict>`
 
-**Reasoning:** <one paragraph on why this verdict is the default for this workflow, and what conditions push it to a different verdict.>
+**Reasoning:** <one paragraph: why this is the default, what conditions push it elsewhere.>
 
 ---
 
 ## Council requirements
-
-When tasks under this workflow need a council vs go straight to execute.
 
 - **Spawn council** when: <condition>
 - **Skip council** when: <condition>
@@ -66,36 +58,30 @@ When tasks under this workflow need a council vs go straight to execute.
 
 ## Preauths
 
-Standing approvals specific to this workflow. Lock with concrete numbers; never use placeholders past first lock.
+Lock concrete numbers; never use placeholders past first lock.
 
 - May `<action>` when `<condition>`.
 - May `<action>` up to `<limit>`.
-- May NOT `<action>` without Tushar approval.
+- May NOT `<action>` without human approval.
 
 ---
 
 ## Escalation criteria
 
-What triggers escalation to Tushar (via cofounder → team-lead → Telegram if urgent) when running this workflow.
+What triggers escalation when running this workflow.
 
-- <condition>
 - <condition>
 
 ---
 
 ## Edge cases / known failure modes
 
-Failure modes specific to this workflow.
-
-- **<failure mode>.** <how to handle, or where the runbook lives>
 - **<failure mode>.** <handling>
 
 ---
 
 ## Closure
 
-What gets written when a task in this workflow closes.
-
 - **Task md `## Closure`:** <one-paragraph shape>
-- **Decision log entry:** `wiki/onceuponme/decisions/<area>/<workflow>/<date>-<task-id>-<slug>.md` (or function-level path if low volume)
+- **Decision log entry:** `wiki/<company>/decisions/<area>/<workflow>/<date>-<task-id>-<slug>.md`
 - **Wiki artifacts produced:** `<path>` (briefs, experiment writeups, etc.)
