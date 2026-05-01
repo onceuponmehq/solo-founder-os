@@ -1,0 +1,39 @@
+# OS run-state, never published
+.state.json
+.logs/
+
+# Live tasks (the published repo carries only the schema in tasks/_template.md)
+tasks/inbox/*
+tasks/review/*
+tasks/active/*
+tasks/done/*
+tasks/backlog/*
+!tasks/_template.md
+!tasks/inbox/.gitkeep
+!tasks/review/.gitkeep
+!tasks/active/.gitkeep
+!tasks/done/.gitkeep
+!tasks/backlog/.gitkeep
+
+# Live data buckets
+data/daily/2*
+data/cycle/2*
+
+# Editor/IDE
+.DS_Store
+.vscode/
+.idea/
+*.swp
+
+# Local environment
+.env
+.env.local
+secrets.json
+
+# Build artifacts (none expected, but defensive)
+dist/
+build/
+node_modules/
+.venv/
+__pycache__/
+*.pyc
